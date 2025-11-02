@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Event Registration - Forum Digital FST</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <!-- Put your header image at static/header.jpg -->
+      <img src="/static/header.jpg" alt="Event Header" class="header-img" onerror="this.style.display='none'">
+      <h1>Forum Digital FST 2025 Registration</h1>
+      <p>Join us for an unforgettable experience</p>
+    </header>
+
+    {% if success %}
+    <div class="card success">
+      <div class="success-message">
+        Registration successful! Your ticket has been generated.
+      </div>
+      
+      <h2>Your Event Ticket</h2>
+      
+      <div class="ticket-container">
+        <div class="ticket-id">
+          Ticket ID
+          <strong>{{ ticket_id }}</strong>
+        </div>
+        
+        <div class="qr-wrapper">
+          <img src="{{ qr_datauri }}" alt="QR ticket">
+        </div>
+        
+        <div class="email-status">
+          Email Status
+          <strong>{{ '✓ Sent to your email' if email_sent else '⚠ Check SMTP settings' }}</strong>
+        </div>
+      </div>
+
+      <p style="text-align: center; margin-top: 24px; color: #6b7280; line-height: 1.6;">
+        📱 <strong>Screenshot or print this QR code.</strong><br>
+        You'll need it to check in at the event.
+      </p>
+
+      <a href="/" class="reset-link">Register Another Attendee</a>
+    </div>
+    {% else %}
+
+    <form method="post" class="card">
+      <div class="form-group">
+        <label for="full_name">Full Name *</label>
+        <input id="full_name" name="full_name" type="text" placeholder="First and Last Name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address *</label>
+        <input id="email" name="email" type="email" placeholder="your.email@example.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="institute">Institute / Organization *</label>
+        <input id="institute" name="institute" type="text" placeholder="e.g., FST, NSAT, INIT" required>
+      </div>
+
+      <div class="form-group">
+        <label for="user_class">Class / Program *</label>
+        <input id="user_class" name="user_class" type="text" placeholder="e.g., IGL-5, ICE-5, IDS-5" required>
+      </div>
+
+      <button type="submit" class="btn">Get My Ticket</button>
+    </form>
+
+    {% endif %}
+
+    <footer class="footer">
+      <small>&copy; 2025 Forum Digital FST. All rights reserved.</small>
+    </footer>
+  </div>
+</body>
+</html>
